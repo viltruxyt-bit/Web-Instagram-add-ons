@@ -1,0 +1,225 @@
+/* ── Reset & base ─────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg-primary:   #0a0a0a;
+  --bg-card:      #1a1a1a;
+  --bg-divider:   #2a2a2a;
+  --accent-start: #f09433;
+  --accent-end:   #bc1888;
+  --text-primary: #f5f5f5;
+  --text-muted:   #888;
+  --toggle-off:   #3a3a3a;
+  --toggle-on:    #e1306c;
+  --status-ok:    #4caf82;
+  --status-off:   #888;
+  --radius-sm:    8px;
+  --radius-md:    12px;
+  --popup-width:  320px;
+}
+
+html {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  width: var(--popup-width);
+}
+
+body {
+  width: var(--popup-width);
+  min-height: 100px;
+}
+
+/* ── Container ────────────────────────────────────────────────────────────── */
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0 0 4px;
+}
+
+/* ── Header ───────────────────────────────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 16px 12px;
+  border-bottom: 1px solid var(--bg-divider);
+}
+
+.header-icon svg {
+  display: block;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  flex-shrink: 0;
+}
+
+.header-text h1 {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  background: linear-gradient(90deg, var(--accent-start), var(--accent-end));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.2;
+}
+
+.subtitle {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+/* ── Status bar ───────────────────────────────────────────────────────────── */
+.status-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--bg-divider);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--status-off);
+  flex-shrink: 0;
+  transition: background 0.25s;
+}
+
+.status-dot.active {
+  background: var(--status-ok);
+  box-shadow: 0 0 0 3px rgba(76, 175, 130, 0.18);
+}
+
+.status-dot.inactive {
+  background: #c0392b;
+}
+
+.status-label {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  letter-spacing: 0.1px;
+}
+
+/* ── Settings list ────────────────────────────────────────────────────────── */
+.settings {
+  padding: 4px 0;
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  transition: background 0.15s;
+}
+
+.setting-row:hover {
+  background: rgba(255,255,255,0.03);
+}
+
+.setting-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.setting-name {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.setting-desc {
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+.divider {
+  height: 1px;
+  background: var(--bg-divider);
+  margin: 0 16px;
+}
+
+/* ── Toggle switch ────────────────────────────────────────────────────────── */
+.toggle {
+  position: relative;
+  display: inline-block;
+  width: 42px;
+  height: 24px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+
+.slider {
+  position: absolute;
+  inset: 0;
+  background: var(--toggle-off);
+  border-radius: 24px;
+  transition: background 0.22s ease;
+}
+
+.slider::before {
+  content: '';
+  position: absolute;
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  top: 3px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+}
+
+.toggle input:checked + .slider {
+  background: var(--toggle-on);
+}
+
+.toggle input:checked + .slider::before {
+  transform: translateX(18px);
+}
+
+.toggle input:focus-visible + .slider {
+  outline: 2px solid var(--accent-end);
+  outline-offset: 2px;
+}
+
+/* Disabled state */
+.toggle input:disabled + .slider {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ── Footer ───────────────────────────────────────────────────────────────── */
+.footer {
+  padding: 8px 16px 10px;
+  border-top: 1px solid var(--bg-divider);
+  text-align: center;
+}
+
+.footer span {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  letter-spacing: 0.1px;
+}

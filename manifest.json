@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "Instagram Reels Background Player",
+  "version": "1.0.0",
+  "description": "Keep Instagram Reels playing in background tabs with autoscroll and extra controls.",
+
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Reels Background Player",
+    "default_icon": "icons/icon.svg"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["*://*.instagram.com/*"],
+      "js": ["content/inject-bridge.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["*://*.instagram.com/*"],
+      "js": ["content/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+
+  "host_permissions": [
+    "*://*.instagram.com/*"
+  ],
+
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "instagram-bg-player@claude",
+      "strict_min_version": "109.0"
+    }
+  }
+}
